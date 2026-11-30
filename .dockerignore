@@ -5,6 +5,6 @@ node_modules
 README.md
 Dockerfile
 docker-compose.yml
-.env.local
-.env*.local
 *.log
+.env*
+.DS_Store
