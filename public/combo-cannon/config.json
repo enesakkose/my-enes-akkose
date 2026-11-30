@@ -1,0 +1,15 @@
+{
+  "ios": {
+    "min_version": "1.0.0",
+    "latest_version": "1.0.0",
+    "store_url": "https://apps.apple.com/app/id6839741351",
+    "message": {},
+    "ads": {
+      "grace_runs": 3,
+      "every_runs": 2,
+      "min_gap_s": 75,
+      "after_rewarded_s": 60,
+      "min_run_s": 20
+    }
+  }
+}
