@@ -15,6 +15,7 @@ export const isLang = (v: string): v is Lang => (LANGS as readonly string[]).inc
 
 const mail = <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
 const apple = <a href='https://reportaproblem.apple.com'>reportaproblem.apple.com</a>
+const gplay = <a href='https://support.google.com/googleplay/answer/2479637'>support.google.com/googleplay</a>
 const ga = (text: string) => <a href='https://gameanalytics.com/privacy'>{text}</a>
 const gPartner = (lang: string, text: string) => (
   <a href={`https://policies.google.com/technologies/partner-sites?hl=${lang}`}>{text}</a>
@@ -76,14 +77,14 @@ export const COPY: Record<Lang, Copy> = {
     privacy: {
       title: 'Privacy Policy',
       description: 'What data Combo Cannon collects, why, and the choices you have.',
-      effective: 'Effective date: 30 November 2026',
+      effective: 'Effective date: 2 December 2026',
       intro:
         'Combo Cannon (“the game”) is made by Enes Akköse (“we”). This policy explains what data the game collects, why, and the choices you have. The game has no accounts: we never ask for your name, email or phone number.',
       collectedH: '1. Data the game collects',
       th: ['What', 'Why', 'Shared with'],
       rows: [
         [
-          'A random install ID created by the game (not your Apple ID or advertising ID), device model, iOS version, app version, language',
+          'A random install ID created by the game (not your Apple ID, Google account or advertising ID), device model, iOS or Android version, app version, language',
           'Game analytics: to see crashes, balance difficulty and improve the game',
           'GameAnalytics',
         ],
@@ -97,11 +98,11 @@ export const COPY: Record<Lang, Copy> = {
       sections: [
         {
           h: '',
-          body: 'This data is not linked to your identity and is not used to track you across other companies’ apps or websites. The game does not ask for App Tracking Transparency permission and does not read your advertising identifier (IDFA).',
+          body: 'This data is not linked to your identity and is not used to track you across other companies’ apps or websites. The game does not ask for App Tracking Transparency permission and does not read your advertising identifier (IDFA). On Android, Google AdMob may use your device’s advertising ID; you can reset or delete it in your phone’s settings.',
         },
         {
           h: '2. In-app purchases',
-          body: 'Purchases are handled entirely by Apple through the App Store. We never see or store your payment details. Apple tells the game which item was bought so it can be delivered.',
+          body: 'Purchases are handled entirely by the store you downloaded the game from: Apple (App Store) or Google (Google Play). We never see or store your payment details. The store tells the game which item was bought so it can be delivered.',
         },
         {
           h: '3. Advertising (Google AdMob)',
@@ -128,12 +129,12 @@ export const COPY: Record<Lang, Copy> = {
         },
         {
           h: '5. Data stored on your device',
-          body: 'Your progress, coins, purchased items, settings and a local log of game events are saved only on your iPhone. Deleting the game deletes them. Items bought with money that are permanent (such as Remove Ads) can be restored with “Restore purchases”.',
+          body: 'Your progress, coins, purchased items, settings and a local log of game events are saved only on your device. Deleting the game deletes them. Items bought with money that are permanent (such as Remove Ads) can be restored with “Restore purchases”.',
         },
         { h: '6. Children', body: 'The game is not directed at children under 13 and we do not knowingly collect personal information from them.' },
         {
           h: '7. How long data is kept',
-          body: 'Analytics data is kept by GameAnalytics according to their retention rules and only in a form that does not identify you. Advertising data is handled by Google under its own policies.',
+          body: 'Analytics data is kept by GameAnalytics according to their retention rules and only in a form that does not identify you. Advertising data is handled by Google under its own policies. We do not keep any data ourselves; if you ask us to delete analytics data, we do it within 30 days.',
         },
         {
           h: '8. Your choices and rights',
@@ -157,7 +158,7 @@ export const COPY: Record<Lang, Copy> = {
       description: 'Help with Combo Cannon: purchases, refunds, progress and ads.',
       sub: 'We usually answer within two working days',
       cta: 'Email us',
-      hint: 'Please include your iPhone model, iOS version and, for purchases, the date of the purchase.',
+      hint: 'Please include your phone model, iOS or Android version and, for purchases, the date of the purchase.',
       faqs: [
         {
           q: 'I bought something but did not receive it',
@@ -168,10 +169,10 @@ export const COPY: Record<Lang, Copy> = {
             </>
           ),
         },
-        { q: 'How do I get a refund?', a: <>Refunds are handled by Apple: {apple}.</> },
+        { q: 'How do I get a refund?', a: <>Refunds are handled by the store you bought from: Apple ({apple}) or Google Play ({gplay}).</> },
         {
           q: 'I lost my progress',
-          a: 'Progress is saved on your iPhone only. Deleting the game deletes it. Permanent purchases can be restored; coins, balls and helpers that were used up cannot.',
+          a: 'Progress is saved on your device only. Deleting the game deletes it. Permanent purchases can be restored; coins, balls and helpers that were used up cannot.',
         },
         {
           q: 'Ads',
@@ -200,14 +201,14 @@ export const COPY: Record<Lang, Copy> = {
     privacy: {
       title: 'Gizlilik Politikası',
       description: 'Combo Cannon’ın hangi verileri neden topladığı ve seçeneklerin.',
-      effective: 'Yürürlük tarihi: 30 Kasım 2026',
+      effective: 'Yürürlük tarihi: 2 Aralık 2026',
       intro:
         'Combo Cannon (“oyun”) Enes Akköse (“biz”) tarafından geliştirilmiştir. Bu politika, oyunun hangi verileri neden topladığını ve hangi seçeneklere sahip olduğunuzu açıklar. Oyunda hesap yoktur: adınızı, e-postanızı ya da telefon numaranızı asla istemeyiz.',
       collectedH: '1. Oyunun topladığı veriler',
       th: ['Ne', 'Neden', 'Kiminle paylaşılır'],
       rows: [
         [
-          'Oyunun oluşturduğu rastgele bir kurulum kimliği (Apple kimliğiniz ya da reklam kimliğiniz değil), cihaz modeli, iOS sürümü, uygulama sürümü, dil',
+          'Oyunun oluşturduğu rastgele bir kurulum kimliği (Apple kimliğiniz, Google hesabınız ya da reklam kimliğiniz değil), cihaz modeli, iOS veya Android sürümü, uygulama sürümü, dil',
           'Oyun analitiği: hataları görmek, zorluğu dengelemek ve oyunu geliştirmek',
           'GameAnalytics',
         ],
@@ -221,11 +222,11 @@ export const COPY: Record<Lang, Copy> = {
       sections: [
         {
           h: '',
-          body: 'Bu veriler kimliğinizle ilişkilendirilmez ve sizi başka şirketlerin uygulama ya da sitelerinde izlemek için kullanılmaz. Oyun “Uygulama İzleme Şeffaflığı” izni istemez ve reklam kimliğinizi (IDFA) okumaz.',
+          body: 'Bu veriler kimliğinizle ilişkilendirilmez ve sizi başka şirketlerin uygulama ya da sitelerinde izlemek için kullanılmaz. Oyun “Uygulama İzleme Şeffaflığı” izni istemez ve reklam kimliğinizi (IDFA) okumaz. Android’de Google AdMob cihazın reklam kimliğini kullanabilir; bu kimliği telefonunuzun ayarlarından sıfırlayabilir veya silebilirsiniz.',
         },
         {
           h: '2. Uygulama içi satın almalar',
-          body: 'Satın almalar tamamen Apple tarafından App Store üzerinden yapılır. Ödeme bilgilerinizi hiçbir zaman görmez ve saklamayız. Apple, ürünün teslim edilebilmesi için oyuna hangi ürünün alındığını bildirir.',
+          body: 'Satın almalar tamamen oyunu indirdiğiniz mağaza tarafından yapılır: Apple (App Store) ya da Google (Google Play). Ödeme bilgilerinizi hiçbir zaman görmez ve saklamayız. Mağaza, ürünün teslim edilebilmesi için oyuna hangi ürünün alındığını bildirir.',
         },
         {
           h: '3. Reklamlar (Google AdMob)',
@@ -252,12 +253,12 @@ export const COPY: Record<Lang, Copy> = {
         },
         {
           h: '5. Cihazınızda saklanan veriler',
-          body: 'İlerlemeniz, jetonlarınız, satın aldığınız öğeler, ayarlarınız ve oyun olaylarının yerel kaydı yalnızca iPhone’unuzda saklanır. Oyunu silmek bunları da siler. Parayla alınan kalıcı ürünler (Reklamları Kaldır gibi) “Satın alımları geri yükle” ile geri alınabilir.',
+          body: 'İlerlemeniz, jetonlarınız, satın aldığınız öğeler, ayarlarınız ve oyun olaylarının yerel kaydı yalnızca cihazınızda saklanır. Oyunu silmek bunları da siler. Parayla alınan kalıcı ürünler (Reklamları Kaldır gibi) “Satın alımları geri yükle” ile geri alınabilir.',
         },
         { h: '6. Çocuklar', body: 'Oyun 13 yaşın altındaki çocuklara yönelik değildir ve onlardan bilerek kişisel bilgi toplamayız.' },
         {
           h: '7. Verilerin saklanma süresi',
-          body: 'Analitik veriler GameAnalytics tarafından kendi saklama kurallarına göre ve sizi tanımlamayan biçimde tutulur. Reklam verileri Google tarafından kendi politikalarına göre işlenir.',
+          body: 'Analitik veriler GameAnalytics tarafından kendi saklama kurallarına göre ve sizi tanımlamayan biçimde tutulur. Reklam verileri Google tarafından kendi politikalarına göre işlenir. Biz kendimiz hiçbir veri saklamayız; analitik verilerin silinmesini isterseniz 30 gün içinde sileriz.',
         },
         {
           h: '8. Seçenekleriniz ve haklarınız',
@@ -284,7 +285,7 @@ export const COPY: Record<Lang, Copy> = {
       description: 'Combo Cannon yardım: satın almalar, iadeler, ilerleme ve reklamlar.',
       sub: 'Genellikle iki iş günü içinde cevap veriyoruz',
       cta: 'Bize yaz',
-      hint: 'Lütfen iPhone modelini, iOS sürümünü ve satın alma sorunlarında satın alma tarihini yaz.',
+      hint: 'Lütfen telefon modelini, iOS veya Android sürümünü ve satın alma sorunlarında satın alma tarihini yaz.',
       faqs: [
         {
           q: 'Satın aldım ama ürün gelmedi',
@@ -295,10 +296,10 @@ export const COPY: Record<Lang, Copy> = {
             </>
           ),
         },
-        { q: 'İadeyi nasıl alırım?', a: <>İadeleri Apple yapar: {apple}.</> },
+        { q: 'İadeyi nasıl alırım?', a: <>İadeleri satın aldığın mağaza yapar: Apple ({apple}) ya da Google Play ({gplay}).</> },
         {
           q: 'İlerlemem kayboldu',
-          a: 'İlerleme yalnızca iPhone’unda saklanır; oyunu silmek onu da siler. Kalıcı satın almalar geri yüklenebilir; harcanmış jeton, can topu ve yardımcılar geri yüklenemez.',
+          a: 'İlerleme yalnızca cihazında saklanır; oyunu silmek onu da siler. Kalıcı satın almalar geri yüklenebilir; harcanmış jeton, can topu ve yardımcılar geri yüklenemez.',
         },
         {
           q: 'Reklamlar',
@@ -327,14 +328,14 @@ export const COPY: Record<Lang, Copy> = {
     privacy: {
       title: 'Política de privacidad',
       description: 'Qué datos recoge Combo Cannon, por qué y qué opciones tienes.',
-      effective: 'Fecha de entrada en vigor: 30 de noviembre de 2026',
+      effective: 'Fecha de entrada en vigor: 2 de diciembre de 2026',
       intro:
         'Combo Cannon (“el juego”) está creado por Enes Akköse (“nosotros”). Esta política explica qué datos recoge el juego, por qué y qué opciones tienes. El juego no tiene cuentas: nunca te pedimos tu nombre, correo electrónico ni número de teléfono.',
       collectedH: '1. Datos que recoge el juego',
       th: ['Qué', 'Por qué', 'Compartido con'],
       rows: [
         [
-          'Un identificador de instalación aleatorio creado por el juego (no es tu Apple ID ni tu identificador publicitario), modelo de dispositivo, versión de iOS, versión de la app, idioma',
+          'Un identificador de instalación aleatorio creado por el juego (no es tu Apple ID, tu cuenta de Google ni tu identificador publicitario), modelo de dispositivo, versión de iOS o Android, versión de la app, idioma',
           'Analítica del juego: detectar fallos, equilibrar la dificultad y mejorar el juego',
           'GameAnalytics',
         ],
@@ -348,11 +349,11 @@ export const COPY: Record<Lang, Copy> = {
       sections: [
         {
           h: '',
-          body: 'Estos datos no están vinculados a tu identidad y no se usan para rastrearte en apps o sitios web de otras empresas. El juego no solicita el permiso de Transparencia de Seguimiento de Apps y no lee tu identificador publicitario (IDFA).',
+          body: 'Estos datos no están vinculados a tu identidad y no se usan para rastrearte en apps o sitios web de otras empresas. El juego no solicita el permiso de Transparencia de Seguimiento de Apps y no lee tu identificador publicitario (IDFA). En Android, Google AdMob puede usar el ID de publicidad del dispositivo; puedes restablecerlo o eliminarlo en los ajustes del teléfono.',
         },
         {
           h: '2. Compras dentro de la app',
-          body: 'Apple gestiona todas las compras a través del App Store. Nunca vemos ni guardamos tus datos de pago. Apple indica al juego qué artículo se compró para poder entregarlo.',
+          body: 'Todas las compras las gestiona la tienda desde la que descargaste el juego: Apple (App Store) o Google (Google Play). Nunca vemos ni guardamos tus datos de pago. La tienda indica al juego qué artículo se compró para poder entregarlo.',
         },
         {
           h: '3. Publicidad (Google AdMob)',
@@ -380,12 +381,12 @@ export const COPY: Record<Lang, Copy> = {
         },
         {
           h: '5. Datos guardados en tu dispositivo',
-          body: 'Tu progreso, monedas, artículos comprados, ajustes y un registro local de eventos se guardan solo en tu iPhone. Si borras el juego, se borran. Los artículos permanentes comprados con dinero (como Quitar anuncios) se pueden recuperar con “Restaurar compras”.',
+          body: 'Tu progreso, monedas, artículos comprados, ajustes y un registro local de eventos se guardan solo en tu dispositivo. Si borras el juego, se borran. Los artículos permanentes comprados con dinero (como Quitar anuncios) se pueden recuperar con “Restaurar compras”.',
         },
         { h: '6. Menores', body: 'El juego no está dirigido a menores de 13 años y no recogemos a sabiendas información personal de ellos.' },
         {
           h: '7. Cuánto tiempo se guardan los datos',
-          body: 'GameAnalytics conserva los datos de analítica según sus propias normas y solo de forma que no te identifica. Google trata los datos publicitarios según sus propias políticas.',
+          body: 'GameAnalytics conserva los datos de analítica según sus propias normas y solo de forma que no te identifica. Google trata los datos publicitarios según sus propias políticas. Nosotros no guardamos ningún dato; si nos pides borrar datos de analítica, lo hacemos en un plazo de 30 días.',
         },
         {
           h: '8. Tus opciones y derechos',
@@ -409,7 +410,7 @@ export const COPY: Record<Lang, Copy> = {
       description: 'Ayuda con Combo Cannon: compras, reembolsos, progreso y anuncios.',
       sub: 'Solemos responder en dos días laborables',
       cta: 'Escríbenos',
-      hint: 'Indica el modelo de tu iPhone, la versión de iOS y, para compras, la fecha de la compra.',
+      hint: 'Indica el modelo de tu teléfono, la versión de iOS o Android y, para compras, la fecha de la compra.',
       faqs: [
         {
           q: 'Compré algo pero no lo recibí',
@@ -420,10 +421,10 @@ export const COPY: Record<Lang, Copy> = {
             </>
           ),
         },
-        { q: '¿Cómo consigo un reembolso?', a: <>Los reembolsos los gestiona Apple: {apple}.</> },
+        { q: '¿Cómo consigo un reembolso?', a: <>Los reembolsos los gestiona la tienda donde compraste: Apple ({apple}) o Google Play ({gplay}).</> },
         {
           q: 'He perdido mi progreso',
-          a: 'El progreso se guarda solo en tu iPhone. Si borras el juego, se borra. Las compras permanentes se pueden restaurar; las monedas, bolas y ayudas ya gastadas no.',
+          a: 'El progreso se guarda solo en tu dispositivo. Si borras el juego, se borra. Las compras permanentes se pueden restaurar; las monedas, bolas y ayudas ya gastadas no.',
         },
         {
           q: 'Anuncios',
@@ -452,14 +453,14 @@ export const COPY: Record<Lang, Copy> = {
     privacy: {
       title: 'Política de Privacidade',
       description: 'Quais dados o Combo Cannon coleta, por quê, e as suas opções.',
-      effective: 'Data de vigência: 30 de novembro de 2026',
+      effective: 'Data de vigência: 2 de dezembro de 2026',
       intro:
         'Combo Cannon (“o jogo”) é feito por Enes Akköse (“nós”). Esta política explica quais dados o jogo coleta, por quê e quais opções você tem. O jogo não tem contas: nunca pedimos seu nome, e-mail ou telefone.',
       collectedH: '1. Dados que o jogo coleta',
       th: ['O quê', 'Por quê', 'Compartilhado com'],
       rows: [
         [
-          'Um ID de instalação aleatório criado pelo jogo (não é seu ID Apple nem o identificador de publicidade), modelo do aparelho, versão do iOS, versão do app, idioma',
+          'Um ID de instalação aleatório criado pelo jogo (não é seu ID Apple, sua conta Google nem o identificador de publicidade), modelo do aparelho, versão do iOS ou Android, versão do app, idioma',
           'Análise do jogo: ver falhas, equilibrar a dificuldade e melhorar o jogo',
           'GameAnalytics',
         ],
@@ -473,11 +474,11 @@ export const COPY: Record<Lang, Copy> = {
       sections: [
         {
           h: '',
-          body: 'Esses dados não são vinculados à sua identidade e não são usados para rastrear você em apps ou sites de outras empresas. O jogo não pede a permissão de Transparência de Rastreamento de Apps e não lê seu identificador de publicidade (IDFA).',
+          body: 'Esses dados não são vinculados à sua identidade e não são usados para rastrear você em apps ou sites de outras empresas. O jogo não pede a permissão de Transparência de Rastreamento de Apps e não lê seu identificador de publicidade (IDFA). No Android, o Google AdMob pode usar o ID de publicidade do aparelho; você pode redefini-lo ou excluí-lo nas configurações do celular.',
         },
         {
           h: '2. Compras no app',
-          body: 'As compras são processadas inteiramente pela Apple na App Store. Nunca vemos nem guardamos seus dados de pagamento. A Apple informa ao jogo qual item foi comprado para que ele seja entregue.',
+          body: 'As compras são processadas inteiramente pela loja de onde você baixou o jogo: Apple (App Store) ou Google (Google Play). Nunca vemos nem guardamos seus dados de pagamento. A loja informa ao jogo qual item foi comprado para que ele seja entregue.',
         },
         {
           h: '3. Publicidade (Google AdMob)',
@@ -504,12 +505,12 @@ export const COPY: Record<Lang, Copy> = {
         },
         {
           h: '5. Dados guardados no seu aparelho',
-          body: 'Seu progresso, moedas, itens comprados, ajustes e um registro local de eventos ficam salvos apenas no seu iPhone. Apagar o jogo apaga tudo. Itens permanentes comprados com dinheiro (como Remover anúncios) podem ser recuperados com “Restaurar compras”.',
+          body: 'Seu progresso, moedas, itens comprados, ajustes e um registro local de eventos ficam salvos apenas no seu aparelho. Apagar o jogo apaga tudo. Itens permanentes comprados com dinheiro (como Remover anúncios) podem ser recuperados com “Restaurar compras”.',
         },
         { h: '6. Crianças', body: 'O jogo não é direcionado a crianças menores de 13 anos e não coletamos intencionalmente informações pessoais delas.' },
         {
           h: '7. Por quanto tempo os dados são guardados',
-          body: 'Os dados de análise são mantidos pelo GameAnalytics conforme suas próprias regras e apenas de forma que não identifica você. Os dados de publicidade são tratados pelo Google conforme as políticas dele.',
+          body: 'Os dados de análise são mantidos pelo GameAnalytics conforme suas próprias regras e apenas de forma que não identifica você. Os dados de publicidade são tratados pelo Google conforme as políticas dele. Nós não guardamos nenhum dado; se você pedir a exclusão dos dados de análise, fazemos isso em até 30 dias.',
         },
         {
           h: '8. Suas opções e direitos',
@@ -533,7 +534,7 @@ export const COPY: Record<Lang, Copy> = {
       description: 'Ajuda com o Combo Cannon: compras, reembolsos, progresso e anúncios.',
       sub: 'Costumamos responder em até dois dias úteis',
       cta: 'Fale conosco',
-      hint: 'Informe o modelo do seu iPhone, a versão do iOS e, para compras, a data da compra.',
+      hint: 'Informe o modelo do seu celular, a versão do iOS ou Android e, para compras, a data da compra.',
       faqs: [
         {
           q: 'Comprei algo, mas não recebi',
@@ -544,10 +545,10 @@ export const COPY: Record<Lang, Copy> = {
             </>
           ),
         },
-        { q: 'Como peço reembolso?', a: <>Os reembolsos são feitos pela Apple: {apple}.</> },
+        { q: 'Como peço reembolso?', a: <>Os reembolsos são feitos pela loja onde você comprou: Apple ({apple}) ou Google Play ({gplay}).</> },
         {
           q: 'Perdi meu progresso',
-          a: 'O progresso fica salvo só no seu iPhone. Apagar o jogo apaga o progresso. Compras permanentes podem ser restauradas; moedas, bolas e ajudas já usadas, não.',
+          a: 'O progresso fica salvo só no seu aparelho. Apagar o jogo apaga o progresso. Compras permanentes podem ser restauradas; moedas, bolas e ajudas já usadas, não.',
         },
         {
           q: 'Anúncios',
@@ -576,14 +577,14 @@ export const COPY: Record<Lang, Copy> = {
     privacy: {
       title: 'Datenschutzerklärung',
       description: 'Welche Daten Combo Cannon erhebt, warum, und welche Wahl du hast.',
-      effective: 'Gültig ab: 30. November 2026',
+      effective: 'Gültig ab: 2. Dezember 2026',
       intro:
         'Combo Cannon („das Spiel“) wird von Enes Akköse („wir“) entwickelt. Diese Erklärung beschreibt, welche Daten das Spiel erhebt, warum, und welche Wahlmöglichkeiten du hast. Das Spiel hat keine Konten: Wir fragen nie nach deinem Namen, deiner E-Mail-Adresse oder Telefonnummer.',
       collectedH: '1. Daten, die das Spiel erhebt',
       th: ['Was', 'Warum', 'Geteilt mit'],
       rows: [
         [
-          'Eine zufällige, vom Spiel erzeugte Installations-ID (nicht deine Apple-ID oder Werbe-ID), Gerätemodell, iOS-Version, App-Version, Sprache',
+          'Eine zufällige, vom Spiel erzeugte Installations-ID (nicht deine Apple-ID, dein Google-Konto oder deine Werbe-ID), Gerätemodell, iOS- oder Android-Version, App-Version, Sprache',
           'Spielanalyse: Abstürze erkennen, Schwierigkeit ausbalancieren und das Spiel verbessern',
           'GameAnalytics',
         ],
@@ -597,11 +598,11 @@ export const COPY: Record<Lang, Copy> = {
       sections: [
         {
           h: '',
-          body: 'Diese Daten sind nicht mit deiner Identität verknüpft und werden nicht verwendet, um dich über Apps oder Websites anderer Unternehmen hinweg zu verfolgen. Das Spiel fragt nicht nach der Erlaubnis zur App-Tracking-Transparenz und liest deine Werbe-ID (IDFA) nicht aus.',
+          body: 'Diese Daten sind nicht mit deiner Identität verknüpft und werden nicht verwendet, um dich über Apps oder Websites anderer Unternehmen hinweg zu verfolgen. Das Spiel fragt nicht nach der Erlaubnis zur App-Tracking-Transparenz und liest deine Werbe-ID (IDFA) nicht aus. Unter Android kann Google AdMob die Werbe-ID des Geräts nutzen; du kannst sie in den Einstellungen deines Handys zurücksetzen oder löschen.',
         },
         {
           h: '2. In-App-Käufe',
-          body: 'Käufe werden vollständig von Apple über den App Store abgewickelt. Wir sehen oder speichern deine Zahlungsdaten nie. Apple teilt dem Spiel mit, welcher Artikel gekauft wurde, damit er geliefert werden kann.',
+          body: 'Käufe werden vollständig von dem Store abgewickelt, aus dem du das Spiel geladen hast: Apple (App Store) oder Google (Google Play). Wir sehen oder speichern deine Zahlungsdaten nie. Der Store teilt dem Spiel mit, welcher Artikel gekauft wurde, damit er geliefert werden kann.',
         },
         {
           h: '3. Werbung (Google AdMob)',
@@ -629,12 +630,12 @@ export const COPY: Record<Lang, Copy> = {
         },
         {
           h: '5. Auf deinem Gerät gespeicherte Daten',
-          body: 'Dein Fortschritt, Münzen, gekaufte Artikel, Einstellungen und ein lokales Ereignisprotokoll werden nur auf deinem iPhone gespeichert. Wenn du das Spiel löschst, werden sie gelöscht. Dauerhafte Käufe (z. B. Werbung entfernen) lassen sich mit „Käufe wiederherstellen“ zurückholen.',
+          body: 'Dein Fortschritt, Münzen, gekaufte Artikel, Einstellungen und ein lokales Ereignisprotokoll werden nur auf deinem Gerät gespeichert. Wenn du das Spiel löschst, werden sie gelöscht. Dauerhafte Käufe (z. B. Werbung entfernen) lassen sich mit „Käufe wiederherstellen“ zurückholen.',
         },
         { h: '6. Kinder', body: 'Das Spiel richtet sich nicht an Kinder unter 13 Jahren, und wir erheben wissentlich keine personenbezogenen Daten von ihnen.' },
         {
           h: '7. Speicherdauer',
-          body: 'Analysedaten werden von GameAnalytics nach dessen eigenen Regeln und nur in einer Form gespeichert, die dich nicht identifiziert. Werbedaten verarbeitet Google nach seinen eigenen Richtlinien.',
+          body: 'Analysedaten werden von GameAnalytics nach dessen eigenen Regeln und nur in einer Form gespeichert, die dich nicht identifiziert. Werbedaten verarbeitet Google nach seinen eigenen Richtlinien. Wir selbst speichern keine Daten; wenn du die Löschung von Analysedaten verlangst, erledigen wir das innerhalb von 30 Tagen.',
         },
         {
           h: '8. Deine Wahlmöglichkeiten und Rechte',
@@ -658,7 +659,7 @@ export const COPY: Record<Lang, Copy> = {
       description: 'Hilfe zu Combo Cannon: Käufe, Erstattungen, Fortschritt und Werbung.',
       sub: 'Wir antworten meist innerhalb von zwei Werktagen',
       cta: 'Schreib uns',
-      hint: 'Bitte nenne dein iPhone-Modell, die iOS-Version und bei Käufen das Kaufdatum.',
+      hint: 'Bitte nenne dein Handymodell, die iOS- oder Android-Version und bei Käufen das Kaufdatum.',
       faqs: [
         {
           q: 'Ich habe etwas gekauft, aber nicht erhalten',
@@ -669,10 +670,10 @@ export const COPY: Record<Lang, Copy> = {
             </>
           ),
         },
-        { q: 'Wie bekomme ich eine Erstattung?', a: <>Erstattungen laufen über Apple: {apple}.</> },
+        { q: 'Wie bekomme ich eine Erstattung?', a: <>Erstattungen laufen über den Store, in dem du gekauft hast: Apple ({apple}) oder Google Play ({gplay}).</> },
         {
           q: 'Mein Fortschritt ist weg',
-          a: 'Der Fortschritt wird nur auf deinem iPhone gespeichert. Wenn du das Spiel löschst, ist er weg. Dauerhafte Käufe lassen sich wiederherstellen; verbrauchte Münzen, Bälle und Helfer nicht.',
+          a: 'Der Fortschritt wird nur auf deinem Gerät gespeichert. Wenn du das Spiel löschst, ist er weg. Dauerhafte Käufe lassen sich wiederherstellen; verbrauchte Münzen, Bälle und Helfer nicht.',
         },
         {
           q: 'Werbung',
