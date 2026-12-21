@@ -7,6 +7,7 @@ export type PageKey = '' | 'privacy-policy' | 'support'
 
 export const EMAIL = 'enesakkosedev@gmail.com'
 export const APP_STORE_URL = 'https://apps.apple.com/app/id6839741351'
+export const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.enesakkose.combocannon'
 
 export const href = (lang: Lang, page: PageKey = '') =>
   '/combo-cannon' + (lang === 'en' ? '' : `/${lang}`) + (page ? `/${page}` : '')
@@ -33,6 +34,7 @@ export type Copy = {
     description: string
     tagline: string
     download: string
+    downloadPlay: string
     why: string
     features: { title: string; text: string }[]
     note: string
@@ -66,6 +68,7 @@ export const COPY: Record<Lang, Copy> = {
       description: 'Aim, fire and send the ball through the hole of moving carnival targets. A quick one-finger arcade game for iPhone.',
       tagline: 'Pull back, aim and fire your cannon through the moving targets of a colourful carnival!',
       download: 'Download on the App Store',
+      downloadPlay: 'Get it on Google Play',
       why: 'Why you’ll love it',
       features: [
         { title: 'Fiery combos', text: 'Chain perfect shots for multipliers, fever mode and double passes.' },
@@ -190,6 +193,7 @@ export const COPY: Record<Lang, Copy> = {
       description: 'Nişan al, ateşle ve topu hareketli lunapark hedeflerinin deliğinden geçir. iPhone için tek parmakla oynanan hızlı bir arcade oyunu.',
       tagline: 'Çek, nişan al ve topunu renkli lunaparkın hareketli hedeflerinden geçir!',
       download: 'App Store’dan İndir',
+      downloadPlay: 'Google Play’den İndir',
       why: 'Neden seveceksin?',
       features: [
         { title: 'Ateşli kombolar', text: 'Mükemmel atışları zincirle; çarpanlar, ateş modu ve çift geçişler kazan.' },
@@ -317,6 +321,7 @@ export const COPY: Record<Lang, Copy> = {
       description: 'Apunta, dispara y mete la bola por el agujero de los blancos móviles de la feria. Un arcade rápido de un solo dedo para iPhone.',
       tagline: '¡Tira hacia atrás, apunta y dispara tu cañón a través de los blancos móviles de una feria llena de color!',
       download: 'Descárgalo en el App Store',
+      downloadPlay: 'Disponible en Google Play',
       why: 'Por qué te encantará',
       features: [
         { title: 'Combos de fuego', text: 'Encadena tiros perfectos para multiplicadores, modo fiebre y pases dobles.' },
@@ -442,6 +447,7 @@ export const COPY: Record<Lang, Copy> = {
       description: 'Mire, dispare e passe a bola pelo buraco dos alvos móveis do parque. Um arcade rápido de um dedo só para iPhone.',
       tagline: 'Puxe, mire e dispare seu canhão pelos alvos móveis de um parque de diversões colorido!',
       download: 'Baixar na App Store',
+      downloadPlay: 'Disponível no Google Play',
       why: 'Por que você vai adorar',
       features: [
         { title: 'Combos de fogo', text: 'Encadeie tiros perfeitos para multiplicadores, modo febre e passes duplos.' },
@@ -566,6 +572,7 @@ export const COPY: Record<Lang, Copy> = {
       description: 'Zielen, feuern und den Ball durch das Loch bewegter Jahrmarkt-Ziele schießen. Ein schnelles Ein-Finger-Arcadespiel fürs iPhone.',
       tagline: 'Zieh zurück, ziele und schieß deine Kanone durch die beweglichen Ziele eines bunten Jahrmarkts!',
       download: 'Laden im App Store',
+      downloadPlay: 'Jetzt bei Google Play',
       why: 'Darum wirst du es lieben',
       features: [
         { title: 'Feurige Combos', text: 'Reihe perfekte Schüsse aneinander für Multiplikatoren, Fieber-Modus und Doppeltreffer.' },

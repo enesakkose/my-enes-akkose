@@ -222,6 +222,12 @@
   -webkit-text-stroke: 0;
 }
 
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
 .buttonGreen { background: var(--green); --btn-dark: var(--green-dark); }
 .buttonYellow { background: var(--yellow); --btn-dark: #b37400; }
 
@@ -498,6 +504,10 @@
 
   .heroText {
     text-align: center;
+  }
+
+  .stores {
+    justify-content: center;
   }
 
   .tagline {

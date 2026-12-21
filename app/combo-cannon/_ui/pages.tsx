@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import styles from '../cc.module.css'
-import { APP_STORE_URL, COPY, EMAIL, LANGS, href, type Lang, type PageKey } from './content'
+import { APP_STORE_URL, COPY, PLAY_URL, EMAIL, LANGS, href, type Lang, type PageKey } from './content'
 
 const BALLS = ['/combo-cannon/ball-lava.png', '/combo-cannon/ball-night.png', '/combo-cannon/ball-rainbow.png']
 
@@ -62,6 +62,14 @@ function AppleLogo() {
   )
 }
 
+function PlayLogo() {
+  return (
+    <svg width='24' height='24' viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'>
+      <path d='M4.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l9.3-9.7-9.3-9.7zm10.6 8.4 2.6-2.7-10.9-6.3c-.5-.3-1-.3-1.3-.1l9.6 9.1zm0 2.6-9.6 9.1c.3.2.8.2 1.3-.1l10.9-6.3-2.6-2.7zm5.9-2.3-2.4-1.4-2.8 2.4 2.8 2.4 2.4-1.4c.8-.5.8-1.5 0-2z' />
+    </svg>
+  )
+}
+
 // iPhone 16 Pro style frame drawn in CSS around a clean in-game render.
 function Phone() {
   return (
@@ -108,9 +116,14 @@ export function HomePage({ lang }: { lang: Lang }) {
           <div className={styles.heroText}>
             <Image className={styles.logo} src='/combo-cannon/logo.png' alt='Combo Cannon' width={1100} height={560} priority />
             <p className={styles.tagline}>{c.tagline}</p>
-            <a className={`${styles.button} ${styles.buttonGreen}`} href={APP_STORE_URL}>
-              <AppleLogo /> {c.download}
-            </a>
+            <div className={styles.stores}>
+              <a className={`${styles.button} ${styles.buttonGreen}`} href={APP_STORE_URL}>
+                <AppleLogo /> {c.download}
+              </a>
+              <a className={`${styles.button} ${styles.buttonGreen}`} href={PLAY_URL}>
+                <PlayLogo /> {c.downloadPlay}
+              </a>
+            </div>
           </div>
           <Phone />
         </section>
